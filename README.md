@@ -8,7 +8,8 @@ cualquier hosting.
 
 ```
 campaign/
-  index.html            la página completa
+  index.html            la página completa (aportes individuales)
+  auspicios.html        página para marcas comerciales (auspicios)
   assets/og.jpg         tarjeta para compartir en redes, desde un frame (1200×630)
   assets/poster.jpg     primer fotograma del video
   assets/still-*.jpg    fotogramas del teaser
@@ -30,6 +31,12 @@ El video necesita servidor local; con `file://` algunos navegadores lo bloquean.
 ## Publicada
 
 - **Página:** <https://vodooofilms.github.io/hipo-campana/>
+- **Auspicios para marcas:** <https://vodooofilms.github.io/hipo-campana/auspicios.html>
+  — mismo teaser e historia, niveles de $500 / $1.500 / $3.000 USD y
+  **Apoyo Total de $6.000 USD** (logo principal y exclusivo en los créditos).
+  Todos los niveles incluyen el logo en los créditos del corto; el contacto
+  y cierre es por WhatsApp. Está enlazada desde la navegación, los aportes
+  y el pie de `index.html`.
 - **Repositorio:** <https://github.com/VodoooFilms/hipo-campana> (público, rama `main`)
 - El reproductor **no** tiene autoplay, por decisión editorial: se reproduce
   con música solo cuando la persona hace clic.
