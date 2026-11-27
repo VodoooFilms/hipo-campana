@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>HIPO · Auspicios para marcas</title>
+<title>HIPO · Sponsorship for Brands</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="HIPO es un corto animado hecho a partir de 108 ilustraciones dibujadas a mano sobre el primer submarino de América Latina. Auspicia el proyecto con tu marca.">
 <meta property="og:title" content="HIPO · Auspicios para marcas">
@@ -47,7 +47,14 @@
   .top nav{margin-left:auto;display:flex;gap:20px;align-items:center}
   .top nav a{font-size:14px;color:var(--ink-soft);text-decoration:none}
   .top nav a:hover{color:var(--ink)}
-  @media(max-width:780px){.top nav a:not(.btn){display:none}}
+  /* Botón seleccionado en el top nav: fondo concho de vino => texto blanco */
+  .top nav a.btn,.top nav a.btn:hover,.top nav a.btn:focus-visible{color:#fff}
+  .lang-toggle{display:inline-flex;border:1px solid rgba(22,19,15,.35);border-radius:999px;overflow:hidden;flex:none;background:transparent}
+  .lang-toggle button{appearance:none;border:0;background:transparent;color:var(--ink-soft);
+    font:600 12px/1 var(--sans);letter-spacing:.08em;padding:8px 11px;cursor:pointer}
+  .lang-toggle button.active{background:var(--rust);color:#fff}
+  .lang-toggle button.active:hover{color:#fff}
+  @media(max-width:780px){.top nav a:not(.btn){display:none}.top nav{gap:10px}.top .wrap{gap:10px}}
 
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:9px;
@@ -178,6 +185,10 @@
       <a href="#auspicios">Auspicios</a>
       <a href="index.html">Aportes individuales</a>
       <a class="btn small" href="https://wa.me/593983861602?text=Hola%2C%20quiero%20auspiciar%20HIPO%20con%20mi%20marca" target="_blank" rel="noopener">Quiero auspiciar</a>
+      <span class="lang-toggle" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set-lang="en" class="active" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+      </span>
     </nav>
   </div>
 </div>
@@ -404,6 +415,116 @@
   <a class="btn" href="https://wa.me/593983861602?text=Hola%2C%20quiero%20auspiciar%20HIPO%20con%20mi%20marca" target="_blank" rel="noopener">Quiero auspiciar</a>
 </div>
 
+<script>
+  /* ---------- EN (default) / ES toggle ---------- */
+  (function () {
+    var EN = {
+      'HIPO · Auspicios para marcas':'HIPO · Sponsorship for Brands',
+      'La historia':'The Story','Auspicios':'Sponsorship','Aportes individuales':'Individual Contributions',
+      'Quiero auspiciar':'Become a Sponsor',
+      'Auspicios para marcas · Guayaquil':'Sponsorship for Brands · Guayaquil',
+      'La historia del primer submarino de América Latina.':"The story of Latin America's first submarine.",
+      'Un corto animado hecho a partir de 108 ilustraciones dibujadas a mano. Invitamos a marcas comerciales a auspiciar su animación y a quedar en los créditos del corto, junto a esta historia de Guayaquil.':"An animated short made from 108 hand-drawn illustrations. We invite commercial brands to sponsor its animation and appear in the film's credits, alongside this Guayaquil story.",
+      'Ver niveles de auspicio':'See sponsorship levels','Conocer la historia':'Discover the story',
+      '¿Buscas aportar como persona? Ver aportes individuales →':'Looking to contribute as an individual? See individual contributions →',
+      'ilustraciones a mano':'hand-drawn illustrations','planos animados':'animated shots','de corto':'short film',
+      'Tu navegador no puede reproducir el video.':'Your browser cannot play the video.','Descárgalo aquí':'Download it here',
+      'Teaser oficial':'Official Teaser','1:15 · Animación':'1:15 · Animation',
+      'Un submarino dibujado a mano':'A hand-drawn submarine',
+      'Guayaquil, mediados del siglo XIX. El capitán Labandera tiene un plano imposible: un barco que se hunde llenando un compartimento de agua y vuelve a subir al vaciarlo. Como un hipopótamo.':"Guayaquil, mid-19th century. Captain Labandera has an impossible plan: a boat that sinks by filling a compartment with water and rises again when it is emptied. Like a hippopotamus.",
+      'Con Esperanza y un club de futuristas que discute el país que viene, construye el primer submarino de América Latina. Y lo que empieza como un sueño termina en una misión bajo el río Guayas.':"With Esperanza and a club of futurists debating the country to come, he builds Latin America's first submarine. And what starts as a dream ends in a mission beneath the Guayas River.",
+      'Cada plano sale de un dibujo original: la línea irregular, el papel, el color plano. La animación no los limpia, los mueve.':"Every shot comes from an original drawing: the irregular line, the paper, the flat colour. The animation doesn't clean them up — it moves them.",
+      'Guayaquil, calle de día.':'Guayaquil, a street by day.','El Hipopótamo en el astillero.':'The Hippopotamus in the shipyard.',
+      'La meta':'The Goal','Para qué sirve tu auspicio':'What your sponsorship makes possible','USD 6.000':'USD 6,000',
+      'Todo va a la animación del corto. Actualizamos el avance en esta página y en nuestras redes.':"Everything goes to animating the short. We post progress updates on this page and on our social media.",
+      'Desglose':'Breakdown','Animación de los 84 planos':'Animation of the 84 shots','2.600':'2,600',
+      'Postproducción, color y composición':'Post-production, colour and compositing','1.100':'1,100',
+      'Sonido, música y mezcla':'Sound, music and mixing','Títulos y gráfica':'Titles and graphics','500':'500',
+      'Comisiones y recompensas':'Fees and rewards','1.000':'1,000','Total':'Total','6.000 USD':'USD 6,000',
+      'Elige el nivel de tu marca':"Choose your brand's level",
+      'Todos los niveles incluyen el logo de tu marca en los créditos del corto. A mayor nivel, mayor tamaño y mejor ubicación del logo.':"Every level includes your brand's logo in the film's credits. The higher the level, the larger the logo and the better its placement.",
+      '$1.500':'$1,500','$3.000':'$3,000','$6.000':'$6,000',
+      'Aliado':'Ally','Logo de tu marca en los créditos finales del corto':"Your brand's logo in the film's end credits",
+      'En el bloque compartido de auspiciantes':'In the shared sponsors block','Quiero ser Aliado':'Become an Ally',
+      'Recomendado':'Recommended','Auspiciante':'Sponsor',
+      'Logo destacado en los créditos finales del corto':"Featured logo in the film's end credits",
+      'Mayor tamaño y orden preferente en el bloque de auspiciantes':'Larger size and preferential order in the sponsors block',
+      'Quiero ser Auspiciante':'Become a Sponsor','Auspiciante Principal':'Lead Sponsor',
+      'Logo principal en los créditos finales del corto':"Main logo in the film's end credits",
+      'El mayor tamaño y la primera ubicación entre los auspiciantes':'The largest size and first placement among the sponsors',
+      'Quiero ser Principal':'Become a Lead Sponsor','La mayor opción':'The biggest option',
+      'Apoyo Total del proyecto':'Full Project Support',
+      'Tu marca cubre por completo la meta de USD 6.000 y hace posible terminar la animación del corto.':"Your brand fully covers the USD 6,000 goal and makes it possible to finish the short's animation.",
+      'Quiero el Apoyo Total':'Get Full Support',
+      'Logo principal y exclusivo en los créditos del corto: tu marca como único auspiciante':"Main, exclusive logo in the film's credits: your brand as the sole sponsor",
+      'La primera y mayor presencia de logo en los créditos':'The first and largest logo presence in the credits',
+      'Cubre la totalidad del proyecto: animación, postproducción, sonido, títulos y gráfica':'Covers the entire project: animation, post-production, sound, titles and graphics',
+      '¿Otro monto o una propuesta distinta para tu marca? Escríbenos por':'A different amount or a different proposal for your brand? Write to us on',
+      'y lo conversamos.':"and let's talk.",
+      'Cómo sigue':'How It Works','Tres pasos':'Three steps','Elige el nivel':'Choose the level',
+      'Aliado, Auspiciante, Auspiciante Principal o el Apoyo Total del proyecto.':'Ally, Sponsor, Lead Sponsor or Full Project Support.',
+      'Escríbenos por WhatsApp':'Write to us on WhatsApp',
+      'Coordinamos el auspicio y la forma de pago directamente con tu marca.':'We coordinate the sponsorship and payment directly with your brand.',
+      'Nos envías tu logo':'Send us your logo',
+      'Lo ubicamos en los créditos del corto según el nivel elegido.':"We place it in the film's credits according to the level you choose.",
+      'Contacto':'Contact','Hablemos de tu marca':"Let's talk about your brand",
+      'Cuéntanos qué nivel te interesa y coordinamos los próximos pasos, sin compromiso.':"Tell us which level interests you and we'll coordinate the next steps, with no obligation.",
+      'Escribir por WhatsApp':'Write on WhatsApp',
+      '¿Aportas como persona?':'Contributing as an individual?',
+      'Si no representas a una marca, puedes apoyar el corto desde $5 USD con tu nombre en los créditos.':"If you don't represent a brand, you can support the short from USD 5 and get your name in the credits.",
+      'Ver aportes individuales':'See individual contributions',
+      '· Corto animado':'· Animated short','Guion e ilustraciones: Antonio Martínez':'Story and illustrations: Antonio Martínez',
+      'Música: «Memories of Stone» de':'Music: “Memories of Stone” by',', licencia CC BY 4.0.':', CC BY 4.0 licence.'
+    };
+    var ALT_EN = {
+      'Guiseppe el Terrible, capitán pirata, apoyado en la baranda de su fragata.':'Guiseppe the Terrible, pirate captain, leaning on the rail of his frigate.',
+      'Calle de Guayaquil dibujada: casas de colores, el capitán saludando desde una puerta y Esperanza en el umbral.':'A drawn Guayaquil street: colourful houses, the captain waving from a doorway and Esperanza on the threshold.',
+      'El casco del Hipopótamo sobre andamios de madera, con dos operarios trabajando.':'The hull of the Hippopotamus on wooden scaffolding, with two workers on it.'
+    };
+    var WA_EN = {
+      'Hola, quiero auspiciar HIPO con mi marca':'Hello, I would like to sponsor HIPO with my brand',
+      'Hola, quiero auspiciar HIPO como Aliado (USD 500)':'Hello, I would like to sponsor HIPO as an Ally (USD 500)',
+      'Hola, quiero auspiciar HIPO como Auspiciante (USD 1.500)':'Hello, I would like to sponsor HIPO as a Sponsor (USD 1,500)',
+      'Hola, quiero auspiciar HIPO como Auspiciante Principal (USD 3.000)':'Hello, I would like to sponsor HIPO as a Lead Sponsor (USD 3,000)',
+      'Hola, quiero el Apoyo Total de HIPO (USD 6.000) para mi marca':'Hello, I would like Full Support of HIPO (USD 6,000) for my brand'
+    };
+    var textNodes = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) textNodes.push({ n: walker.currentNode, es: walker.currentNode.nodeValue });
+    var imgs = Array.prototype.map.call(document.querySelectorAll('img[alt]'), function (im) { return { im: im, es: im.getAttribute('alt') }; });
+    var waLinks = Array.prototype.map.call(document.querySelectorAll('a[href*="wa.me"]'), function (a) { return { a: a, es: a.getAttribute('href') }; });
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.title = lang === 'en' ? 'HIPO · Sponsorship for Brands' : 'HIPO · Auspicios para marcas';
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute('content', lang === 'en'
+        ? 'HIPO is an animated short made from 108 hand-drawn illustrations about Latin America\u2019s first submarine. Sponsor the project with your brand.'
+        : 'HIPO es un corto animado hecho a partir de 108 ilustraciones dibujadas a mano sobre el primer submarino de América Latina. Auspicia el proyecto con tu marca.');
+      textNodes.forEach(function (t) {
+        if (lang === 'es') { t.n.nodeValue = t.es; return; }
+        var key = t.es.replace(/\s+/g, ' ').trim(), en = EN[key];
+        if (!en) { t.n.nodeValue = t.es; return; }
+        var lead = (t.es.match(/^\s*/) || [''])[0], trail = (t.es.match(/\s*$/) || [''])[0];
+        t.n.nodeValue = lead + en + trail;
+      });
+      imgs.forEach(function (o) { o.im.setAttribute('alt', lang === 'en' ? (ALT_EN[o.es] || o.es) : o.es); });
+      waLinks.forEach(function (o) {
+        if (lang === 'es') { o.a.setAttribute('href', o.es); return; }
+        try {
+          var u = new URL(o.es), msg = u.searchParams.get('text');
+          if (msg && WA_EN[msg]) { u.searchParams.set('text', WA_EN[msg]); o.a.setAttribute('href', u.toString()); }
+        } catch (e) {}
+      });
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        var on = b.getAttribute('data-set-lang') === lang;
+        b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+    });
+    setLang('en'); /* English by default */
+  })();
+</script>
 <script>
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (window.location.hash) {
